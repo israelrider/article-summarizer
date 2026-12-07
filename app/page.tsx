@@ -1,12 +1,13 @@
 import { Suspense } from "react";
 import { connection } from "next/server";
 import { listSummaries } from "@/lib/supabase";
+import { SummarizeForm } from "./summarize-form";
 
 export default function Home() {
   return (
     <main>
       <h1>Article Summarizer</h1>
-      {/* Form (client component) comes in the next step. */}
+      <SummarizeForm />
       <h2>Saved summaries</h2>
       <Suspense fallback={<p>Loading…</p>}>
         <SummaryList />
