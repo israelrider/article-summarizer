@@ -13,3 +13,7 @@ create index if not exists summaries_created_at_idx
 -- RLS on with no policies: the anon/public key can't read or write.
 -- Only the server (service-role key, which bypasses RLS) touches this table.
 alter table public.summaries enable row level security;
+
+-- Least privilege: the server reads and inserts only. Nothing for anon/authenticated.
+-- (Needed on projects where new tables aren't auto-granted to the API roles.)
+grant select, insert on table public.summaries to service_role;
